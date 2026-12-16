@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraFarmer - UGC Content Creator Portfolio</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
+
+        :root {
+            --primary: #FF3E7F;
+            --secondary: #00E5FF;
+            --accent: #FFC400;
+            --bg: #FFFFFF;
+            --text: #1A1A2E;
+            --muted: #666677;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--muted);
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 80px 0 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: linear-gradient(135deg, #FFE5EC 0%, #E5F9FF 100%);
+            z-index: -1;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+
+        .hero h1 .highlight {
+            color: var(--primary);
+            position: relative;
+        }
+
+        .hero h1 .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 4px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--muted);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            font-size: 16px;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #E63570;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--text);
+            border: 2px solid var(--text);
+        }
+
+        .btn-secondary:hover {
+            background: var(--text);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Section */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 40px;
+            font-weight: 900;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--muted);
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 48px;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .skill-card {
+            background: #FFF;
+            border: 3px solid var(--text);
+            border-radius: 20px;
+            padding: 32px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: var(--card-accent, var(--primary));
+        }
+
+        .skill-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 8px 8px 0 var(--card-accent, var(--primary));
+        }
+
+        .skill-card .skill-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--card-accent, var(--primary));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .skill-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .skill-card p {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        /* Portfolio */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .portfolio-item {
+            background: white;
+            border: 3px solid var(--text);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 8px 8px 0 var(--text);
+        }
+
+        .portfolio-item .thumb {
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            display: block;
+        }
+
+        .portfolio-item .info {
+            padding: 20px;
+        }
+
+        .portfolio-item .info h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .portfolio-item .info p {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .portfolio-item .tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: var(--primary);
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        /* Stats */
+        .stats {
+            background: linear-gradient(135deg, #1A1A2E 0%, #16213E 100%);
+            color: white;
+            padding: 60px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+            text-align: center;
+        }
+
+        .stat-item .number {
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--secondary);
+        }
+
+        .stat-item .label {
+            font-size: 14px;
+            color: #CCCCCC;
+            margin-top: 8px;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: #FFF5F9;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .testimonial {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .testimonial .quote {
+            font-size: 16px;
+            color: var(--text);
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .testimonial .author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testimonial .avatar {
+            width: 48px;
+            height: 48px;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            font-size: 18px;
+        }
+
+        .testimonial .author-info h4 {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .testimonial .author-info p {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        /* Contact */
+        .contact {
+            text-align: center;
+        }
+
+        .contact .btn {
+            margin: 16px;
+        }
+
+        .contact p {
+            font-size: 20px;
+            color: var(--muted);
+            margin-bottom: 24px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text);
+            color: white;
+            padding: 48px 0 32px;
+            text-align: center;
+        }
+
+        footer .logo {
+            color: white;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        footer p {
+            color: #888;
+            font-size: 14px;
+        }
+
+        footer .socials {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 24px;
+        }
+
+        footer .socials a {
+            width: 44px;
+            height: 44px;
+            border: 2px solid #444;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        footer .socials a:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .nav-links {
+                gap: 16px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .stat-item .number {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <div class="logo">AURAFARMER</div>
+            <div class="nav-links">
+                <a href="#skills">Skills</a>
+                <a href="#work">Work</a>
+                <a href="#stats">Stats</a>
+                <a href="#testimonials">Testimonials</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <h1>Hi, I'm <span class="highlight">AuraFarmer</span><br>UGC Content Creator</h1>
+            <p>I craft scroll-stopping, authentic content that converts. From product demos to lifestyle hooks, I turn brands into stories people actually watch and share.</p>
+            <div class="hero-buttons">
+                <a href="#work" class="btn btn-primary">View My Work</a>
+                <a href="#contact" class="btn btn-secondary">Let's Work Together</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="container">
+        <h2 class="section-title">What I Do Best</h2>
+        <p class="section-subtitle">Specialized skills that make your brand impossible to ignore</p>
+        <div class="skills-grid">
+            <div class="skill-card" style="--card-accent: var(--primary)">
+                <div class="skill-icon">📱</div>
+                <h3>Short-Form Video</h3>
+                <p>Punchy, hook-driven content for TikTok, Reels, and Shorts that keeps viewers watching until the last frame.</p>
+            </div>
+            <div class="skill-card" style="--card-accent: var(--secondary)">
+                <div class="skill-icon">🎬</div>
+                <h3>Product Demos</h3>
+                <p>Authentic "unboxing" and "day-in-the-life" style videos that show real products in real scenarios, building instant trust.</p>
+            </div>
+            <div class="skill-card" style="--card-accent: var(--accent)">
+                <div class="skill-icon">✍️</div>
+                <h3>Copywriting</h3>
+                <p>Scroll-stopping hooks and conversion-focused scripts that make your audience stop, watch, and act.</p>
+            </div>
+            <div class="skill-card" style="--card-accent: var(--primary)">
+                <div class="skill-icon">📈</div>
+                <h3>Brand Strategy</h3>
+                <p>Content calendars and positioning that align your UGC with your bigger marketing goals and audience psychology.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="work" class="container">
+        <h2 class="section-title">Recent Work</h2>
+        <p class="section-subtitle">A sample of UGC content I've created for brands across different industries</p>
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <span class="tag">Skincare</span>
+                <img src="https://placehold.co/600x338?text=Glow+Co." alt="Skincare UGC" class="thumb">
+                <div class="info">
+                    <h3>Glow Co. — "My 5 AM Skincare Routine"</h3>
+                    <p>Organic skincare unboxing and morning routine video. 2.3M views in 7 days.</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <span class="tag">Fitness</span>
+                <img src="https://placehold.co/600x338?text=FitFusion" alt="Fitness UGC" class="thumb">
+                <div class="info">
+                    <h3>FitFusion — "30-Day Transformations"</h3>
+                    <p>Testimonial-driven content series showcasing real client results. 87% engagement rate.</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <span class="tag">Tech</span>
+                <img src="https://placehold.co/600x338?text=TechNova" alt="Tech UGC" class="thumb">
+                <div class="info">
+                    <h3>TechNova — "The App That Saves 2 Hours"</h3>
+                    <p>Feature-focused demo with problem/solution hook. 1.1M views, 40K shares.</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <span class="tag">Food</span>
+                <img src="https://placehold.co/600x338?text=SnackAttack" alt="Food UGC" class="thumb">
+                <div class="info">
+                    <h3>SnackAttack — "Blind Taste Test"</h3>
+                    <p>Reaction-style content with trending audio. 3.5M views, viral on 3 platforms.</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <span class="tag">Fashion</span>
+                <img src="https://placehold.co/600x338?text=Style+Muse" alt="Fashion UGC" class="thumb">
+                <div class="info">
+                    <h3>StyleMuse — "10 Outfits, 10 Days"</h3>
+                    <p>Lifestyle wear series with authentic styling tips. 600K saves, 15K duets.</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <span class="tag">SaaS</span>
+                <img src="https://placehold.co/600x338?text=CloudNine" alt="SaaS UGC" class="thumb">
+                <div class="info">
+                    <h3>CloudNine — "From 0 to 10K Users"</h3>
+                    <p>Founder story + product walkthrough. Drove 12% signup lift during campaign.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section id="stats" class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="number">50+</div>
+                    <div class="label">Brands Worked With</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number">15M+</div>
+                    <div class="label">Total Views</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number">120+</div>
+                    <div class="label">UGC Videos Delivered</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number">4.9</div>
+                    <div class="label">Average Client Rating</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Clients Say</h2>
+            <p class="section-subtitle">Real feedback from brands I've partnered with</p>
+            <div class="testimonial-grid">
+                <div class="testimonial">
+                    <p class="quote">"AuraFarmer's content felt so authentic that our audience genuinely thought we'd made it ourselves. The engagement numbers spoke for themselves — 3x our usual CTR on paid ads using her UGC."</p>
+                    <div class="author">
+                        <div class="avatar">S</div>
+                        <div class="author-info">
+                            <h4>Sarah Chen</h4>
+                            <p>Marketing Director, Glow Co.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <p class="quote">"Working with AuraFarmer was the best investment we made for our Q4 campaign. They understood our brand voice instantly and delivered 15 videos in under 3 weeks. All of them outperformed our paid content."</p>
+                    <div class="author">
+                        <div class="avatar">M</div>
+                        <div class="author-info">
+                            <h4>Marcus Rivera</h4>
+                            <p>Founder, FitFusion</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <p class="quote">"The hooks AuraFarmer writes are gold. Every single video had a 60%+ hook retention rate in the first 3 seconds. They're not just a creator, they're a strategist who understands what makes people click."</p>
+                    <div class="author">
+                        <div class="avatar">J</div>
+                        <div class="author-info">
+                            <h4>Jordan Park</h4>
+                            <p>Head of Growth, TechNova</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="container contact">
+        <h2 class="section-title">Ready to Make Content That Converts?</h2>
+        <p class="section-subtitle">Let's chat about your brand, goals, and how I can help you stand out.</p>
+        <div class="hero-buttons">
+            <a href="mailto:hello@pixelcreator.com" class="btn btn-primary">Email Me</a>
+            <a href="#" class="btn btn-secondary">Book a Call</a
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <span class="logo">AURAFARMER</span>
+            <p>UGC Content Creator · Portfolio 2025</p>
+            <div class="socials">
+                <a href="#" title="Instagram">IG</a>
+                <a href="#" title="TikTok">TT</a>
+                <a href="#" title="YouTube">YT</a>
+                <a href="#" title="LinkedIn">IN</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
